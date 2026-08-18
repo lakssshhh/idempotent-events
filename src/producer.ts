@@ -9,7 +9,7 @@ app.use(express.json());
 const redis = new Redis({ host: 'localhost', port: 6379 });
 const connection = { host : 'localhost', port : 6379 };
 const eventQueue = new Queue('events', { connection });
-
+//
 app.post('/events', async (req, res) => {
     const eventId = req.body.eventId ?? uuidv4(); // Use provided eventId or generate a new one
     const type = req.body.type ?? 'order.created';
